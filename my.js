@@ -1,5 +1,5 @@
 let questions = [];
-        let userSelections = JSON.parse(localStorage.getItem("myQuizProgress")) || {};
+        let userSelections = JSON.parse(localStorage.getItem("myQuizProgress2019")) || {};
 
         async function loadQuiz() {
             try {
@@ -52,13 +52,13 @@ let questions = [];
 
         function selectOption(qIdx, selectedKey) {
             userSelections[qIdx] = selectedKey;
-            localStorage.setItem("myQuizProgress", JSON.stringify(userSelections));
+            localStorage.setItem("myQuizProgress2019", JSON.stringify(userSelections));
             renderQuiz();
         }
 
         function resetQuiz() {
             if(confirm("Reset all progress?")) {
-                localStorage.removeItem("myQuizProgress");
+                localStorage.removeItem("myQuizProgress2019");
                 userSelections = {};
                 renderQuiz();
                 window.scrollTo(0,0);
